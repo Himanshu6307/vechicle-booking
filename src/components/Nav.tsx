@@ -35,19 +35,48 @@ function Nav({ onOpen }: { onOpen: () => void }) {
     return (
         <>
             <div className='fixed top-2 left-0 right-0 z-50'>
-                 <AnimatePresence>
+                <AnimatePresence>
                     {openHam && <>
-                   <motion.div 
-                     initial={{ opacity: 0, y:"100%" }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: "-100%" }}
-                    className='absolute h-screen w-screen inset-0 z-[9999] bg-white'>
-                       <div className='w-full h-full relative'>
-                            <X onClick={()=>{setopenHam(false)}} size={30} color='black' className='absolute top-2.5 right-2.5'/>
-                       </div>
-                 </motion.div>
-                 </>}
-                 </AnimatePresence>
+                        <motion.div
+                            initial={{ opacity: 0, y: "100%" }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: "-100%" }}
+                            className='absolute h-screen w-screen inset-0 z-[9999] bg-black/50'>
+                            <div className='w-full h-full relative  py-40'>
+                                <X onClick={() => { setopenHam(false) }} size={30} color='white' className='absolute top-2.5 right-2.5' />
+                                <div className=' w-full flex flex-col justify-center px-2 gap-2'>
+                                    <AnimatePresence>
+                                        {Links.map((i, index) => {
+                                        let path: string;
+                                        if (i === "Home") {
+                                            path = "/"
+                                        } else {
+                                            path = "/" + i;
+                                        }
+                                        let active = false;
+                                        if (pathname === path) {
+                                            active = true;
+                                        }
+                                        return (
+                                        <motion.div
+                                             key={index}
+                                            initial={{ opacity: 0, x: -200 }}
+                                            animate={{ opacity: 1, x: 0 }}
+                                            exit={{ opacity: 0, x: -200 }}
+                                            transition={{ delay: index * 0.1 }}
+                                            className={`w-full hover:bg-gray-200 box-border px-3 py-2 ${active ? "bg-gray-200" : "bg-gray-500"}`}>
+                                            <Link  className={`text-[25px]  block w-full font-normal `} href={`${path}`}>
+                                                {i}
+                                            </Link>
+                                        </motion.div>
+                                        )
+                                    })}
+                                    </AnimatePresence>
+                                </div>
+                            </div>
+                        </motion.div>
+                    </>}
+                </AnimatePresence>
                 <motion.div
                     initial={{ opacity: 0, y: -30 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -79,27 +108,27 @@ function Nav({ onOpen }: { onOpen: () => void }) {
                     </div>
 
                     {!userData ?
-                       <div className='flex gap-2 justify-center items-center'>
-                         <motion.button
-                            whileTap={{ scale: 0.95 }}
-                            className='rounded-3xl hidden sm:block bg-black px-3 py-1 text-[10px] md:px-6 md:py-2 md:text-[15px] font-medium border-1 border-white' onClick={onOpen}>Login</motion.button>
+                        <div className='flex gap-2 justify-center items-center'>
+                            <motion.button
+                                whileTap={{ scale: 0.95 }}
+                                className='rounded-3xl hidden sm:block bg-black px-3 py-1 text-[10px] md:px-6 md:py-2 md:text-[15px] font-medium border-1 border-white' onClick={onOpen}>Login</motion.button>
 
-                             <motion.button
-                            whileTap={{ scale: 0.95 }}
-                            className='rounded-3xl hidden sm:block bg-black px-3 py-1 text-[10px] md:px-6 md:py-2 md:text-[15px] font-medium border-1 border-white' onClick={onOpen}>Login</motion.button>
-                       </div> :
+                            <motion.button
+                                whileTap={{ scale: 0.95 }}
+                                className='rounded-3xl hidden sm:block bg-black px-3 py-1 text-[10px] md:px-6 md:py-2 md:text-[15px] font-medium border-1 border-white' onClick={onOpen}>Login</motion.button>
+                        </div> :
                         <>
 
-                      <div className='flex gap-2 justify-center items-center'>
-                              <button onClick={() => { setopenDetail((prev) => !prev) }} className='w-10 font-extrabold h-10 rounded-full text-red-600 bg-black/50'>{userData?.user.name.charAt(0).toUpperCase()}</button>
-                               <div className='flex sm:hidden '>
-                            <Menu onClick={()=>{setopenHam((prev)=>!prev)}} size={30} color='white' className=''/>
-                        </div>
-                      </div>
+                            <div className='flex gap-2 justify-center items-center'>
+                                <button onClick={() => { setopenDetail((prev) => !prev) }} className='w-10 font-extrabold h-10 rounded-full text-red-600 bg-black/50'>{userData?.user.name.charAt(0).toUpperCase()}</button>
+                                <div className='flex sm:hidden '>
+                                    <Menu onClick={() => { setopenHam((prev) => !prev) }} size={30} color='white' className='' />
+                                </div>
+                            </div>
 
                         </>}
 
-                       
+
 
                 </motion.div>
 
@@ -119,7 +148,7 @@ function Nav({ onOpen }: { onOpen: () => void }) {
                                     <div className='flex justify-center items-center px-1'>
                                         <Truck size={30} color='white' className='bg-black rounded-full -mr-3 p-1' />
                                         <Bus size={28} color='white' className='bg-black rounded-full -mr-3 p-1' />
-                                        <Bike size={26} color='white' className='bg-black rounded-full  p-1'/>
+                                        <Bike size={26} color='white' className='bg-black rounded-full  p-1' />
                                     </div>
                                     <button className='px-6 w-full bg-black py-2 text-white rounded-4xl'>Add as a Partener</button>
                                 </div>
